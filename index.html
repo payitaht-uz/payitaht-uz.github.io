@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payitaht — stol bron qilish</title>
+</head>
+<body>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:12px 12px 24px;background:radial-gradient(circle at 50% 0,#1d3b36,#0a1416 70%) fixed #0a1416;color:#f7efdc;font-family:-apple-system,sans-serif}
+.hid{display:none!important}
+button,input,textarea{font:inherit;font-size:15px;border-radius:12px;border:1px solid #b8954f;padding:11px;background:#132421;color:#f7efdc}
+input,textarea{width:100%;margin:4px 0}
+.oltin{background:linear-gradient(135deg,#f0d48a,#c39a4a);color:#17130a;border:0;font-weight:600}
+h1,.brend{font-family:Georgia,serif;text-align:center;margin:6px 0}
+h1{font-size:24px;font-weight:400}
+.brend{letter-spacing:6px;color:#e9c874;font-size:20px}
+#soatjon{text-align:center;color:#bcae8a;font-size:13px;margin-bottom:10px}
+.karta{border:1px solid #b8954f;border-radius:20px;padding:14px;background:rgba(10,20,20,.75);box-shadow:0 8px 24px #0006}
+.oy{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-family:Georgia,serif;font-size:19px;color:#f0d48a}
+.kal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+.kal span{font-size:12px;color:#bcae8a}
+.kal button{aspect-ratio:1;padding:0;background:#fdfaf2;color:#1b1b1b;border:2px solid transparent;border-radius:12px;position:relative}
+.kal button.dam{background:#b8323f;color:#fff}
+.kal button.bugun{border-color:#f0b429;box-shadow:0 0 10px #f0b429;font-weight:700}
+.kal button:disabled{opacity:.25}
+.kal button i{position:absolute;bottom:2px;left:0;right:0;font-style:normal;font-size:9px;color:#b8860b}
+.kal button.dam i{color:#ffe3a3}
+.joy{display:block;width:100%;text-align:left;padding:20px;margin:12px 0;font-size:20px;border-radius:20px;font-family:Georgia,serif}
+.joy small{display:block;font:13px sans-serif;color:#f0d999;margin-top:4px}
+.ust{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.ust input{width:140px;margin:0}
+.hol{text-align:center;margin:10px 0;color:#e9c874;font-size:14px}
+.bosh,#g{display:grid;gap:8px}
+.bosh{font-size:12px;color:#c9a45c;text-align:center;margin-bottom:8px}
+#g{grid-auto-rows:54px}
+.s{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 6px;padding:0;min-width:0;font-size:11px;line-height:1.1;background:linear-gradient(160deg,#2f7d55,#1c5238);box-shadow:0 3px 8px #0007}
+.s b{font-size:18px;font-family:Georgia,serif}
+.s.kun{background:linear-gradient(160deg,#c98a1e,#8c5a0c)}
+.s.band{background:linear-gradient(160deg,#b33446,#74202d)}
+.s.tan{background:linear-gradient(135deg,#f7e0a0,#c9a04e);color:#17130a}
+.yum{width:54px;justify-self:center;border-radius:50%;flex-direction:column}
+.gshakl{clip-path:polygon(0 0,100% 0,100% 46%,46% 46%,46% 100%,0 100%);align-content:flex-start;padding-top:12px;border:0}
+.belgi{border:1px dashed #b8954f;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;color:#e6c98a}
+.divan{background:#6d3a55;border-radius:8px;font-size:12px;text-align:center}
+#panel{position:fixed;left:0;right:0;bottom:0;max-height:48vh;overflow:auto;padding:14px;border-radius:22px 22px 0 0;border-top:2px solid #c9a45c;background:#0f1d1c;box-shadow:0 -10px 30px #000a}
+.br{white-space:pre-line;border:1px solid #4d4126;border-radius:14px;padding:10px;margin:8px 0;font-size:14px;line-height:1.5}
+.br button{margin:8px 6px 0 0;padding:8px 10px;font-size:13px}
+.xavf{border-color:#c4505f;color:#ffb8c0}
+label{font-size:12px;color:#e9c874}
+#xabar{position:fixed;top:8px;left:12px;right:12px;padding:12px;border-radius:14px;text-align:center;background:#f7efdc;color:#17130a;z-index:9;box-shadow:0 6px 20px #000a}
+</style>
+<div id="xabar" class="hid"></div>
+<div id="uy">
+<div class="brend">PAYITAHT</div><div id="soatjon"></div>
+<div class="karta"><div class="oy"><button onclick="oy(-1)">‹</button><b id="oynom"></b><button onclick="oy(1)">›</button></div><div class="kal" id="kal"></div></div>
+<div style="text-align:center;margin-top:16px"><button id="kbtn" onclick="kirish()"></button>
+<div id="qquti" class="hid"><div id="sorovlar" style="text-align:left"></div><input id="soz" placeholder="Ism yoki telefon"><button onclick="qidirish()">🔍 Bronni qidirish</button><div id="natija" style="text-align:left"></div></div>
+<div id="kquti" class="hid"><input id="kodin" type="password" placeholder="Xodim kodi"><button class="oltin" onclick="tekshir()">Kirish</button></div></div>
+</div>
+<div id="joylar" class="hid">
+<button onclick="ekran('uy')">‹ Kalendar</button>
+<h1 id="sananom"></h1>
+<button class="joy" style="background:linear-gradient(135deg,#24654a,#123528)" onclick="och('T')">🌆 Terassa<small>Shahar manzarasi · 19 stol</small></button>
+<button class="joy" style="background:linear-gradient(135deg,#76303f,#3d141d)" onclick="och('Z')">🍽 Zal<small>Shinam muhit · 23 stol</small></button>
+<div id="kunlik"></div>
+</div>
+<div id="zalq" class="hid">
+<div class="ust"><button onclick="ekran('joylar')">‹ Orqaga</button><input id="vaqt" type="time"><button onclick="jonli()">Hozir</button></div>
+<h1 id="nom"></h1><div class="hol" id="hol"></div>
+<div class="bosh" id="bosh"></div><div id="g"></div>
+<div id="oxir" class="divan hid" style="margin-top:8px;padding:6px">Divan · devor tarafi</div>
+<div id="squti" class="hid karta" style="margin-top:12px"><b id="snom"></b>
+<input id="sism" placeholder="Ismingiz"><input id="stel" type="tel" placeholder="Telefoningiz"><input id="ssoni" type="number" placeholder="Necha kishi"><label>Kelish vaqti</label><input id="skel" type="time">
+<button id="sok" class="oltin" style="width:100%" onclick="sorovYubor()">Bron so'rovini yuborish</button></div>
+<div id="panel" class="hid">
+<div class="ust"><b id="tanlov"></b><button onclick="yop()">✕ Yopish</button></div>
+<div id="royxat"></div>
+<div id="oraliq" class="hol"></div>
+<input id="ism" placeholder="Mehmon ismi">
+<input id="tel" type="tel" placeholder="Telefon">
+<input id="soni" type="number" placeholder="Mehmonlar soni">
+<label>Keladi</label><input id="kel" type="time" onchange="moslash()">
+<label>Ketadi (taxminan)</label><input id="ket" type="time">
+<input id="zaklad" placeholder="Zaklad (bo'lsa, summa)">
+<textarea id="menyu" rows="3" placeholder="Menyu (ixtiyoriy)"></textarea>
+<button id="ok" class="oltin" style="width:100%" onclick="yubor()">Bron qilish</button>
+</div>
+</div>
+<script>
+// 1) Shu qatorga Apps Script /exec havolangizni qo'ying:
+var API_URL = "https://script.google.com/macros/s/AKfycbyuwr0J1y9qMZn0gWZb0BxsFLFhvKJYcmYZZYyOXdNH8fnT9j0pbGMRvrjFkIFfCbzM/exec";
+window.google = {script: {get run() {
+  var ok = function () {}, xato = function () {}, o = {
+    withSuccessHandler: function (f) { ok = f; return o; },
+    withFailureHandler: function (f) { xato = f; return o; }
+  };
+  ["kunlar","kun","bron","amal","tahrir","qidir","sorov","sorovlar","javobBer"].forEach(function (nom) {
+    o[nom] = function () {
+      fetch(API_URL + "?api=1", {method: "POST", body: JSON.stringify({f: nom, a: Array.prototype.slice.call(arguments)})})
+        .then(function (j) { return j.json(); })
+        .then(function (j) { if (!j.ok) throw new Error(); return j.r; })
+        .then(ok, xato);
+    };
+  });
+  return o;
+}}};
+function boshlangich() {
+  var a = [];
+  for (var i = 0; i < 60; i++) {
+    var d = new Date(Date.now() + 18000000 + i * 86400000);
+    a.push(("0" + d.getUTCDate()).slice(-2) + "." + ("0" + (d.getUTCMonth() + 1)).slice(-2) + "." + d.getUTCFullYear());
+  }
+  return {sana: a, x: (new URLSearchParams(location.search).get("x") || "").replace(/[^\w-]/g, "").slice(0, 60)};
+}
+</script>
+<script>
+var D = boshlangich(), kod = D.x, xodim = false, sana = "", joy = "T", tan = [], navbat = 0, malumot = null, auto = true, soni = {}, surish = 0, vaqtx, oxirgi = "";
+var OY = ["Yanvar","Fevral","Mart","Aprel","May","Iyun","Iyul","Avgust","Sentabr","Oktabr","Noyabr","Dekabr"];
+try { if (!kod) kod = localStorage.getItem("kod") || ""; } catch (e) {}
+function el(i) { return document.getElementById(i); }
+function kor(i, ha) { el(i).classList.toggle("hid", !ha); }
+function yangi(tag, matn, sinf) { var x = document.createElement(tag); x.textContent = matn; x.className = sinf || ""; return x; }
+function xabar(t) { el("xabar").textContent = t; kor("xabar", true); clearTimeout(vaqtx); vaqtx = setTimeout(function () { kor("xabar", false); }, 3500); }
+function server(ok) {
+  return google.script.run.withSuccessHandler(ok).withFailureHandler(function () { el("ok").disabled = false; xabar("Aloqa xatosi. Qayta urinib ko'ring."); });
+}
+function ikki(x) { return (x < 10 ? "0" : "") + x; }
+function toshkent() { return new Date(Date.now() + 18000000); }
+function hozir() { var d = toshkent(); return ikki(d.getUTCHours()) + ":" + ikki(d.getUTCMinutes()); }
+function bugungi() { var d = toshkent(); return ikki(d.getUTCDate()) + "." + ikki(d.getUTCMonth() + 1) + "." + d.getUTCFullYear(); }
+function ekran(n) {
+  yop();
+  ["uy","joylar","zalq"].forEach(function (x) { kor(x, x === n); });
+  navbat++;
+  if (n === "uy") yangila();
+  if (n === "joylar") kunYukla();
+}
+function yangila() {
+  server(function (j) {
+    soni = j.soni; xodim = j.xodim;
+    el("kbtn").textContent = xodim ? "🔓 Xodim · chiqish" : "🔐 Xodim kirishi";
+    kalendar();
+    kor("qquti", xodim);
+    if (xodim) sorovYukla(); else el("sorovlar").innerHTML = "";
+    if (!xodim) el("natija").innerHTML = ""; else if (el("soz").value) qidirish();
+  }).kunlar(kod);
+}
+function oy(n) { surish = Math.max(0, Math.min(2, surish + n)); kalendar(); }
+function kalendar() {
+  var b = toshkent(), d = new Date(Date.UTC(b.getUTCFullYear(), b.getUTCMonth() + surish, 1));
+  var y = d.getUTCFullYear(), m = d.getUTCMonth(), k = el("kal");
+  el("oynom").textContent = OY[m] + " " + y;
+  k.innerHTML = "";
+  ["Du","Se","Ch","Pa","Ju","Sh","Ya"].forEach(function (h) { k.appendChild(yangi("span", h)); });
+  for (var i = 0; i < (d.getUTCDay() + 6) % 7; i++) k.appendChild(yangi("span", ""));
+  var n = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+  for (var k1 = 1; k1 <= n; k1++) (function (kun) {
+    var s = ikki(kun) + "." + ikki(m + 1) + "." + y, h = new Date(Date.UTC(y, m, kun)).getUTCDay();
+    var t = yangi("button", kun, (h === 0 || h === 6 ? "dam " : "") + (s === bugungi() ? "bugun" : ""));
+    t.disabled = D.sana.indexOf(s) === -1;
+    if (soni[s] && !t.disabled) t.appendChild(yangi("i", "● " + soni[s]));
+    t.onclick = function () { sana = s; auto = true; el("sananom").textContent = kun + " " + OY[m]; ekran("joylar"); };
+    k.appendChild(t);
+  })(k1);
+}
+var sstol = "";
+function sorovYubor() {
+  el("sok").disabled = true;
+  google.script.run.withSuccessHandler(function (j) {
+    el("sok").disabled = false;
+    if (j !== "ok") { xabar(j); return; }
+    kor("squti", false);
+    xabar("✅ So'rov yuborildi. Tasdiqlash uchun sizga qo'ng'iroq qilamiz.");
+  }).withFailureHandler(function () { el("sok").disabled = false; xabar("Aloqa xatosi."); })
+    .sorov({stol: sstol, sana: sana, ism: el("sism").value, tel: el("stel").value, soni: el("ssoni").value, kel: el("skel").value});
+}
+function sorovYukla() {
+  server(function (a) {
+    var q = el("sorovlar"); q.innerHTML = "";
+    a.forEach(function (o) {
+      var d = yangi("div", "🔔 So'rov\n" + o.sana + " " + o.kel + " · " + o.joy + "\n" + o.ism + " · " + o.tel + " · " + o.soni + " kishi", "br");
+      d.appendChild(document.createElement("br"));
+      [["✅ Tasdiqlash", true], ["❌ Rad etish", false]].forEach(function (t) {
+        var b = yangi("button", t[0]);
+        b.onclick = function () {
+          b.disabled = true;
+          server(function (j) { xabar(j === "ok" ? "✅ Bajarildi. Mehmonga qo'ng'iroq qiling." : j); yangila(); }).javobBer(kod, o.id, t[1]);
+        };
+        d.appendChild(b);
+      });
+      q.appendChild(d);
+    });
+  }).sorovlar(kod);
+}
+function qidirish() {
+  server(function (a) {
+    el("natija").innerHTML = "";
+    if (!a.length) el("natija").appendChild(yangi("div", "Topilmadi", "hol"));
+    a.forEach(function (p) { el("natija").appendChild(bronKarta(p.k, p.x)); });
+  }).qidir(kod, el("soz").value);
+}
+function kirish() {
+  if (xodim) { kod = ""; try { localStorage.removeItem("kod"); } catch (e) {} yangila(); return; }
+  kor("kquti", true);
+}
+function tekshir() {
+  var k = el("kodin").value;
+  server(function (j) {
+    if (!j.xodim) { xabar("Kod noto'g'ri"); return; }
+    kod = k;
+    try { localStorage.setItem("kod", k); } catch (e) {}
+    el("kodin").value = "";
+    kor("kquti", false);
+    yangila();
+    xabar("Kirdingiz. Doim eslab qolish uchun botga /xodim KOD yozing.");
+  }).kunlar(k);
+}
+function kunYukla() {
+  var n = ++navbat;
+  el("kunlik").innerHTML = "";
+  server(function (j) {
+    if (n !== navbat) return;
+    malumot = j;
+    if (!j.xodim) return;
+    var a = [], bor = {};
+    Object.keys(j.bronlar).forEach(function (k) {
+      j.bronlar[k].forEach(function (x) { var id = x.matn + x.guruh.join(); if (!bor[id]) { bor[id] = 1; a.push({k: k, x: x}); } });
+    });
+    a.sort(function (p, q) { return p.x.b - q.x.b; });
+    el("kunlik").appendChild(yangi("h1", a.length ? "Shu kungi bronlar" : "Bron yo'q"));
+    a.forEach(function (p) { el("kunlik").appendChild(bronKarta(p.k, p.x)); });
+  }).kun(sana, hozir(), kod);
+}
+function och(j) { joy = j; ekran("zalq"); el("g").innerHTML = ""; el("hol").textContent = "Yuklanmoqda..."; el("nom").textContent = ""; yukla(); }
+function yukla() {
+  var n = ++navbat;
+  if (auto) el("vaqt").value = hozir();
+  server(function (j) {
+    if (n !== navbat) return;
+    malumot = j; xodim = j.xodim;
+    chiz();
+    if (tan.length) panel();
+  }).kun(sana, el("vaqt").value, kod);
+}
+function jonli() { auto = true; yukla(); }
+el("vaqt").onchange = function () { auto = false; yukla(); };
+function katak(tur, matn, col, row, sinf) {
+  var d = yangi(tur, matn, sinf);
+  d.style.gridColumn = col; d.style.gridRow = row;
+  el("g").appendChild(d);
+  return d;
+}
+function stol(n, kishi, col, row, shakl) {
+  var k = (joy === "T" ? "T" : "") + n;
+  var band = malumot.band.indexOf(k) !== -1, keyin = malumot.keyin[k];
+  var tanlangan = tan.some(function (t) { return t.k === k; });
+  var b = katak("button", "", col, row, "s " + (shakl || "") + (tanlangan ? " tan" : band ? " band" : keyin ? " kun" : ""));
+  b.appendChild(yangi("b", n));
+  b.appendChild(yangi("span", "👤" + kishi + (keyin ? " ⏰" + keyin : "")));
+  b.onclick = function () {
+    if (!malumot.xodim) {
+      xabar(n + "-stol, " + kishi + " kishilik: " + (band ? "band" : keyin ? keyin + " ga bron bor" : "bo'sh"));
+      if (band) { kor("squti", false); return; }
+      sstol = k; el("snom").textContent = n + "-stol, " + (joy === "T" ? "Terassa" : "Zal"); el("skel").value = el("vaqt").value;
+      kor("squti", true); el("squti").scrollIntoView(); return;
+    }
+    var i = -1;
+    tan.forEach(function (t, x) { if (t.k === k) i = x; });
+    if (i === -1) tan.push({k: k, n: n, kishi: kishi}); else tan.splice(i, 1);
+    chiz();
+    if (!tan.length) { yop(); return; }
+    if (tan.length === 1) el("kel").value = el("vaqt").value;
+    panel();
+    moslash();
+  };
+}
+function panel() {
+  var jami = tan.reduce(function (a, t) { return a + t.kishi; }, 0), bor = {};
+  el("tanlov").textContent = tan.length + " ta stol · " + jami + " o'rin";
+  if (el("royxat").querySelector("textarea, input")) return;
+  el("royxat").innerHTML = "";
+  tan.forEach(function (t) {
+    (malumot.bronlar[t.k] || []).forEach(function (x) {
+      var id = x.matn + x.guruh.join();
+      if (!bor[id]) { bor[id] = 1; el("royxat").appendChild(bronKarta(t.k, x)); }
+    });
+  });
+  kor("panel", true);
+  document.body.style.paddingBottom = "50vh";
+}
+function yop() {
+  tan = [];
+  kor("squti", false);
+  el("kel").value = "";
+  el("royxat").innerHTML = "";
+  kor("panel", false);
+  document.body.style.paddingBottom = "";
+  if (malumot && !el("zalq").classList.contains("hid") && el("g").firstChild) chiz();
+}
+function bronKarta(k, x) {
+  var d = yangi("div", x.guruh.join(", ") + "\n" + x.matn + (x.menyu ? "\n🍽 " + x.menyu : ""), "br");
+  d.appendChild(document.createElement("br"));
+  function bajar(tur, matn, maxfiy) {
+    server(function (j) {
+      xabar(j === "ok" ? "✅ Bajarildi" : j);
+      el("royxat").innerHTML = "";
+      yangiKorinish();
+    }).amal(kod, x, k, tur, matn, maxfiy);
+  }
+  function tugma(nom, tur, tasdiq, sinf) {
+    var b = yangi("button", nom, sinf);
+    b.onclick = function () {
+      if (tasdiq) {
+        b.disabled = true;
+        var p = document.createElement("input"), t = yangi("button", "Tasdiqlash: " + nom, "xavf");
+        p.type = "password"; p.placeholder = "Maxfiy kod";
+        t.onclick = function () { t.disabled = true; bajar(tur, "", p.value); };
+        d.appendChild(p); d.appendChild(t);
+        return;
+      }
+      b.disabled = true; bajar(tur);
+    };
+    d.appendChild(b);
+  }
+  if (x.keldi) tugma("Ketdi", "ketdi");
+  if (x.kel) tugma("+30 daqiqa", "uzaytir");
+  var m = yangi("button", "📝 Menyu");
+  m.onclick = function () {
+    m.disabled = true;
+    var t = document.createElement("textarea"), s = yangi("button", "Saqlash", "oltin");
+    t.rows = 3; t.value = x.menyu;
+    s.onclick = function () { s.disabled = true; bajar("menyu", t.value); };
+    d.appendChild(t); d.appendChild(s);
+  };
+  d.appendChild(m);
+  var th = yangi("button", "✏️ Tahrirlash");
+  th.onclick = function () {
+    th.disabled = true;
+    var kataklar = {};
+    [["ism", "Ism", x.ism], ["tel", "Telefon", x.tel], ["soni", "Mehmonlar soni", x.soni], ["sana", "Sana (kun.oy.yil)", x.sana],
+     ["zaklad", "Zaklad", x.zaklad], ["kel", "Keladi", x.kel, "time"], ["ket", "Ketadi", x.ket, "time"], ["stollar", "Stollar (Zal: 5, Terassa: T5)", x.stollar.join(", ")],
+     ["maxfiy", "Maxfiy kod (faqat stol kamaytirilsa)", "", "password"]].forEach(function (f) {
+      var i = document.createElement("input");
+      i.type = f[3] || "text"; i.value = f[2];
+      d.appendChild(yangi("label", f[1])); d.appendChild(i);
+      kataklar[f[0]] = i;
+    });
+    var s = yangi("button", "O'zgarishni saqlash", "oltin");
+    s.onclick = function () {
+      var y = {};
+      Object.keys(kataklar).forEach(function (n) { y[n] = kataklar[n].value; });
+      s.disabled = true;
+      server(function (j) {
+        if (j !== "ok") { s.disabled = false; xabar(j); return; }
+        xabar("✅ O'zgartirildi");
+        yop();
+        yangiKorinish();
+      }).tahrir(kod, x, k, y, y.maxfiy);
+    };
+    d.appendChild(s);
+  };
+  d.appendChild(th);
+  if (x.menyu) tugma("👨‍🍳 Oshpazga yuborish", "oshpaz");
+  if (x.guruh.length > 1) {
+    tugma("Shu stolni bekor qilish", "bekor", true, "xavf");
+    tugma("Hammasini bekor qilish (" + x.guruh.length + ")", "hammasi", true, "xavf");
+  } else tugma("Bekor qilish", "bekor", true, "xavf");
+  return d;
+}
+function yangiKorinish() {
+  if (!el("uy").classList.contains("hid")) yangila();
+  else if (el("zalq").classList.contains("hid")) kunYukla();
+  else yukla();
+}
+function daqiqa(s) { var a = s.split(":"); return Number(a[0]) * 60 + Number(a[1]); }
+function soat(m) { m = m % 1440; return ikki(Math.floor(m / 60)) + ":" + ikki(m % 60); }
+function moslash() {
+  if (!el("kel").value) return;
+  var k = daqiqa(el("kel").value), keyingi = 100000, band = [];
+  tan.forEach(function (t) {
+    (malumot.bronlar[t.k] || []).forEach(function (x) {
+      if (x.b <= k && k < x.o) band.push(t.n + "-stol " + soat(x.o) + " gacha band");
+      else if (x.b > k && x.b < keyingi) keyingi = x.b;
+    });
+  });
+  el("ket").value = soat(Math.min(k + 120, keyingi));
+  el("oraliq").textContent = band.length ? "⚠️ " + band.join(", ") : keyingi < 100000 ? "✅ " + soat(keyingi) + " gacha bo'sh" : "✅ Keyin bron yo'q";
+}
+function chiz() {
+  var t = joy === "T", ustun = t ? "92px 30px 1fr 10px" : "1fr 1fr 1fr 10px", i;
+  el("g").innerHTML = "";
+  el("g").style.gridTemplateColumns = el("bosh").style.gridTemplateColumns = ustun;
+  el("bosh").innerHTML = t ? "<span>Devor</span><span></span><span>Oyna, shahar · ☕ dekor</span>" : "<span>Food court</span><span>O'rta qator</span><span>Terassa tarafi</span>";
+  el("nom").textContent = (t ? "Terassa" : "Zal") + " · " + el("sananom").textContent;
+  kor("oxir", !t);
+  if (t) {
+    for (i = 1; i <= 10; i++) stol(i, 6, 3, i);
+    for (i = 11; i <= 19; i++) stol(i, 2, 1, i <= 13 ? i - 10 : i - 9);
+    katak("div", "🚪 Zalga", 1, 4, "belgi");
+    katak("div", "", 4, "1 / 11", "divan").style.background = "#3d5a73";
+    katak("div", "🖥 Katta monitor", "1 / 4", 11, "belgi");
+  } else {
+    stol(1, 2, 3, 1);
+    katak("div", "🚪 Terassaga", 3, 2, "belgi");
+    for (i = 2; i <= 10; i++) stol(i, i <= 3 ? 2 : (i === 10 ? 6 : 4), 3, i + 1);
+    for (i = 11; i <= 14; i++) stol(i, 2, 2, i - 7, "yum");
+    stol(15, 4, 2, 8); stol(16, 4, 2, 9);
+    katak("div", "🚪 Kirish", 1, 3, "belgi");
+    stol(17, 4, 1, "4 / 6", "gshakl");
+    for (i = 18; i <= 22; i++) stol(i, 4, 1, i - 12);
+    stol(23, 6, 1, 11);
+    katak("div", "", 4, "3 / 9", "divan");
+  }
+  var jami = t ? 19 : 23, band = 0, sariq = 0;
+  for (i = 1; i <= jami; i++) { var k = (t ? "T" : "") + i; if (malumot.band.indexOf(k) !== -1) band++; else if (malumot.keyin[k]) sariq++; }
+  el("hol").textContent = "🟢 " + (jami - band - sariq) + " bo'sh   🟠 " + sariq + " bron bor   🔴 " + band + " band";
+}
+function yubor() {
+  el("ok").disabled = true;
+  server(function (j) {
+    el("ok").disabled = false;
+    if (j !== "ok") { xabar(j); yukla(); return; }
+    el("ism").value = el("tel").value = el("soni").value = el("menyu").value = el("zaklad").value = "";
+    yop();
+    xabar("✅ Bron yozildi");
+    yukla();
+  }).bron({kod: kod, sana: sana, stollar: tan.map(function (t) { return t.k; }), ism: el("ism").value, tel: el("tel").value, soni: el("soni").value, kel: el("kel").value, ket: el("ket").value, menyu: el("menyu").value, zaklad: el("zaklad").value});
+}
+function tik() {
+  var h = hozir();
+  el("soatjon").textContent = bugungi() + " · " + h;
+  if (h !== oxirgi && oxirgi && auto && !tan.length && !el("zalq").classList.contains("hid")) yukla();
+  oxirgi = h;
+}
+setInterval(tik, 5000);
+document.addEventListener("visibilitychange", function () { if (!document.hidden) tik(); });
+tik(); kalendar(); yangila();
+</script>
+</body>
+</html>
