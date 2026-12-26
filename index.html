@@ -438,11 +438,19 @@ setInterval(tik, 5000);
 document.addEventListener("visibilitychange", function () { if (!document.hidden) tik(); });
 tik(); kalendar(); yangila();
 </script>
+<style>
+.komp body{max-width:480px;margin:0 auto}
+.komp #panel,.komp #xabar{max-width:480px;margin:0 auto}
+</style>
+<script>
+function ekranMoslash() {
+  if (!/Windows/.test(navigator.userAgent)) return;
+  var h = document.documentElement;
+  h.classList.add("komp");
+  h.style.zoom = window.innerHeight / 700;
+}
+window.addEventListener("resize", ekranMoslash);
+ekranMoslash();
+</script>
 </body>
 </html>
-<style>
-@media (orientation: landscape) {
-  body { max-width: 480px !important; margin: 0 auto !important; }
-  #panel, #xabar { max-width: 480px; margin: 0 auto; }
-}
-</style>
